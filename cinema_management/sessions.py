@@ -26,7 +26,7 @@ def add_session(sessions, movies, halls):
 
     print("\nДоступные фильмы:")
     for movie in movies:
-        print(f"{movie['id']}. {movie['title']} ({movie['genre']}, {movie['duration']} мин)")
+        print(f"{movie['id']}. {movie['title']} ({movie['genre']}, {movie['duration']} мин)»)
 
     movie_id = ask_id("Введите ID фильма: ")
     if movie_id is None:
@@ -39,7 +39,7 @@ def add_session(sessions, movies, halls):
     for hall in halls:
         print(f"{hall['id']}. {hall['name']} ({hall['rows']} рядов по {hall['seats_per_row']} мест)")
 
-    hall_id = ask_id("Введите ID зала: ")
+    hall_id = ask_id("Введите ID зала:")
     if hall_id is None:
         return
     if find_by_id(halls, hall_id) is None:
@@ -48,7 +48,7 @@ def add_session(sessions, movies, halls):
 
     date = input("Введите дату (ГГГГ-ММ-ДД): ").strip()
     if date == "":
-        print("Ошибка: дата не может быть пустой.")
+        print(Ошибка: дата не может быть пустой.»)
         return
 
     time = input("Введите время (ЧЧ:ММ): ").strip()
@@ -71,25 +71,26 @@ def add_session(sessions, movies, halls):
     sessions.append(session)
     print(f"Сеанс успешно создан! ID сеанса: {new_id}")
 
-    def show_sessions(sessions, movies, halls):
-        if len(sessions) == 0:
-         print("Сеансов пока нет.")
-         return
 
-    print("\n == == = РАСПИСАНИЕ СЕАНСОВ == == =")
+def show_sessions(sessions, movies, halls):
+    if len(sessions) == 0:
+        print("Сеансов пока нет.")
+        return
+
+    print("\n===== РАСПИСАНИЕ СЕАНСОВ =====")
     for session in sessions:
-            movie = find_by_id(movies, session["movie_id"])
-            hall = find_by_id(halls, session["hall_id"])
+        movie = find_by_id(movies, session["movie_id"])
+        hall = find_by_id(halls, session["hall_id"])
 
-            if movie is None:
-                movie_title = "Фильм удалён"
-            else:
-                movie_title = movie["title"]
+        if movie is None:
+            movie_title = "Фильм удалён"
+        else:
+            movie_title = movie["title"]
 
-                if hall is None:
-                    hall_name = "не найден"
-                else:
-                    hall_name = hall["name"]
+        if hall is None:
+            hall_name = "Зал не найден"
+        else:
+            hall_name = hall["name"]
 
-                    print(f"[{session['id']} {movie_title} | {hall_name} | "
-                    f"{session['date']} | {session['time']}")
+        print(f"[{session['id']}] {movie_title} | {hall_name} | "
+              f"{session['date']} | {session['time']}")
