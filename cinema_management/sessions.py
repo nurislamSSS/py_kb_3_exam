@@ -70,3 +70,26 @@ def add_session(sessions, movies, halls):
     }
     sessions.append(session)
     print(f"Сеанс успешно создан! ID сеанса: {new_id}")
+
+    def show_sessions(sessions, movies, halls):
+        if len(sessions) == 0:
+         print("Сеансов пока нет.")
+         return
+
+    print("\n == == = РАСПИСАНИЕ СЕАНСОВ == == =")
+    for session in sessions:
+            movie = find_by_id(movies, session["movie_id"])
+            hall = find_by_id(halls, session["hall_id"])
+
+            if movie is None:
+                movie_title = "Фильм удалён"
+            else:
+                movie_title = movie["title"]
+
+                if hall is None:
+                    hall_name = "не найден"
+                else:
+                    hall_name = hall["name"]
+
+                    print(f"[{session['id']} {movie_title} | {hall_name} | "
+                    f"{session['date']} | {session['time']}")
