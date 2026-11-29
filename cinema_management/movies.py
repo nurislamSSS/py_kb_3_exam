@@ -8,7 +8,13 @@ def add_movie(movies):
         print("Movie title cannot be empty!")
         return
 
-    genre = input("Enter movie genre: ").strip()
+    while True:
+        genre = input("Enter movie genre: ").strip()
+
+        if genre:
+            break
+
+        print("Genre cannot be empty!")
 
     while True:
         try:
